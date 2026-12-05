@@ -1,0 +1,105 @@
+Explicação do código
+Objetivo geral: Criptografar todos os arquivos de um diretório usando Fernet (AES-128 em modo CTR + HMAC) e deixar uma mensagem de resgate.
+
+1. Importações
+Fernet — classe de criptografia simétrica (chave única para cifrar e decifrar)
+os — para navegar no sistema de arquivos
+
+- Observação pessoal (baseada na aula):
+
+- O código chama a biblioteca de criptografia da classe Fernet, que cuida da parte de criptografar e descriptografar os dados.
+- O módulo import os serve para navegar pelas pastas do sistema e encontrar os arquivos do alvo.
+
+
+2. gerar_chave()
+
+Gera uma chave aleatória de 32 bytes (base64)
+Salva em chave.key em modo binário ("wb")
+
+- Observação pessoal (baseada na aula):
+
+- Aqui começa a função que vai gerar uma chave criptográfica.
+- A chave é única e vai permitir transformar dados originais em dados criptografados.
+- Também chama a função para descriptografar, caso se tenha posse da chave de criptografia.
+- A chave é salva num arquivo chamado chave.key. Esse arquivo é muito importante: sem ele, a vítima não irá conseguir recuperar os dados.
+
+3. carregar_chave()
+
+Lê o arquivo chave.key em modo binário ("rb")
+Retorna a chave como bytes para reutilização
+
+- Observação pessoal (baseada na aula):
+
+- Essa função carrega a nossa chave; é uma função que lê a chave do arquivo.
+- Isso é necessário para podermos usar a chave mais tarde, para completar o processo de criptografia.
+
+4. criptografar_arquivo(arquivo, chave)
+
+Cria uma instância Fernet(chave)
+Lê o arquivo inteiro em memória ("rb")
+Criptografa os dados com f.encrypt(dados)
+Sobrescreve o arquivo original com o conteúdo criptografado ("wb")
+⚠️ Não salva cópia do original — a decifração só é possível com a chave
+
+
+Observação pessoal (baseada na aula):
+
+- Essa é a parte mais importante do código.
+- Aqui temos a função de criptografia num único arquivo: vamos abrir o arquivo original, ler os dados, criptografar esses dados com a chave, sobrescrevendo o conteúdo do arquivo com os dados criptografados.
+- Após isso, se alguém tentar ler o arquivo, vai ver um monte de caracteres sem sentido.
+- Ou seja, é aqui que entramos pedindo resgate.
+
+5. encontrar_arquivos(diretorio)
+
+Usa os.walk() para percorrer o diretório recursivamente
+Para cada arquivo, monta o caminho completo com os.path.join()
+Filtra (exclui): o próprio script (ransoware.py) e qualquer arquivo .key
+Retorna a lista de caminhos a criptografar
+
+- Observação pessoal (baseada na aula):
+
+- Aqui nós temos uma função que vai procurar os arquivos dentro da pasta da vítima.
+- Essa função vai percorrer todas as subpastas e vai identificar os arquivos, criando uma lista com os caminhos.
+- Repare que colocamos aqui uma condição para não criptografar o próprio script e nem a chave; caso contrário, poderíamos perder o controle.
+- Isso mostra como o atacante pensa: precisando proteger o próprio malware.
+
+
+6. criar_mensagem_resgate()
+
+Cria o arquivo LEIA ISSO.txt com texto de resgate
+
+- Observação pessoal (baseada na aula):
+
+- Por fim, nós temos a função de resgate, onde a gente cria uma mensagem de resgate.
+- Essa é a parte mais voltada à psicologia do ransomware.
+- Basicamente, o meliante deixa instruções para a vítima, explicando o que aconteceu, quanto dinheiro deve ser pago, para onde deve enviar o dinheiro, etc.
+- Mesmo sendo texto simples, esse tipo de mensagem causa desespero em quem perde acesso aos arquivos. Imagine se forem arquivos de suma importância para a vítima.
+
+7. main() — fluxo de execução
+
+Passo	Ação
+1	Gera e salva a chave
+2	Carrega a chave de volta (simula "esquecer")
+3	Lista os arquivos do diretório test_files
+4	Loop: criptografa cada arquivo um a um
+5	Cria a mensagem de resgate
+6	Imprime confirmação
+
+- Observação pessoal (baseada na aula):
+
+- Aqui temos a função principal, executando tudo em sequência: gera chave, carrega chave, encontra os arquivos, criptografa todos os arquivos e cria a mensagem de resgate.
+- No final, ainda temos uma mensagem impressa no terminal para confirmar que tudo foi feito com sucesso.
+- A linha final serve para garantir que, se o script for executado diretamente, a função main vai ser chamada.
+
+8. if __name__ == "__main__"
+
+Garante que main() só roda quando o script é executado diretamente (não quando é importado como módulo)
+Lógica central
+Gerar chave → Criptografar arquivos in-place → Deixar rastro (mensagem) → A única forma de recuperar é ter a chave salva.
+
+Ponto fraco do design: a chave fica no mesmo diretório (chave.key), o que torna a "criptografia" reversível para quem tiver acesso ao disco — em um cenário real de ransomware, a chave seria enviada remotamente para o atacante.
+
+
+
+
+

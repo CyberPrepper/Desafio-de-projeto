@@ -1,0 +1,25 @@
+- Arquivos de senhas .txt, todos foram criptografados com ransomware escrito em  python.
+- A chave de descriptografia foi salva no arquivo chave.key , dentro destro do mesmo diretórios,mas em um taque real a chave seria enviada para um servidor remoto c2 , comando e controle.
+
+O que é um servidor c2?
+
+Um servidor C2 (Command and Control / C&C) é a infraestrutura controlada por um atacante que atua como hub central de comunicação com dispositivos comprometidos. ⁠ Após o malware infectar um sistema, ele "liga para casa" (phones home) estabelecendo um canal oculto com o servidor C2, por meio do qual o atacante:
+
+Emite comandos remotos (executar processos, roubar credenciais, mover-se lateralmente)
+Recebe dados exfiltrados (arquivos, senhas, screenshots)
+Entrega payloads adicionais (novos malwares, ferramentas)
+Mantém persistência no sistema vítima ⁠
+O canal de comunicação geralmente se disfarça como tráfego legítimo usando HTTP/HTTPS (portas 80/443), DNS tunneling (porta 53) ou até serviços em nuvem como Office 365 e Telegram. ⁠ O malware faz beaconing — consultas periódicas em intervalos regulares ou aleatórios — para receber novas instruções sem chamar atenção. ⁠
+
+
+Consdierações sobre ransoware
+
+- Após a perca do acesso a vítima, teria apenas um caminho para recuperar os arquivos, ter acesso a chave de descriptográfia.
+- Um ransoware funcional pode agir em poucos segundo, causando severos prejuizos.
+- O que foi ensinado nesse nesse repositório, é apenas simular esse comportamente em ambiente controlado.
+- Todo conhecimento contido nesse documento é para fins educacionais.
+- Nunca rode este tipo de script fora de um ambiente controlado.
+- Entender como um ataque funciona é o primeiro passo para saber se defender.
+
+
+

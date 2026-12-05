@@ -1,0 +1,78 @@
+Ambiente de desenvolvimento
+Pré-requisito: Um editor de código capaz de executar scripts em Python.
+Opções comuns:
+Neovim
+VS Code
+Zed
+Escolha do curso: VS Code.
+Por que VS Code? É gratuito, multiplataforma, possui extensões para Python (interpretação, linting, depuração) e é amplamente usado na indústria.
+
+Objetivo da prática
+Entender na prática como funciona um ransomware.
+Basicamente, um ransomware criptografa os arquivos da vítima, bloqueia o acesso e exige um resgate para devolver os dados.
+O que vamos fazer é simular o comportamento do ransomware de forma totalmente segura, dentro de um ambiente controlado.
+Isso vai nos ajudar a ver o funcionamento real dessa ameaça e como a gente consegue evitá-la.
+⚠️ Aviso: Todo o exercício deve ser realizado em uma máquina virtual isolada (sem rede, com snapshot). Nunca execute em um computador real com dados importantes.
+
+Cenário do ataque (simulação)
+Digamos que, numa hipótese (não é verdade!), vocês são os atacantes e querem que o computador da vítima perca o acesso aos seus arquivos. O que precisamos fazer?
+
+Encontrar os arquivos da vítima.
+Criptografar esses arquivos com uma chave que só "nós" temos.
+O usuário não vai conseguir abrir mais nada — tudo fica embaralhado e inacessível.
+Deixar uma mensagem de resgate (imagem ou texto) informando que é preciso pagar para recuperar os arquivos.
+Esse é o funcionamento básico de um ransomware. Exatamente isso que vamos construir agora.
+
+Passo a passo: montando o ambiente
+1. Criar a estrutura de pastas
+Abra o VS Code.
+Clique em Open Folder (ou atalho Ctrl+K Ctrl+O).
+Crie uma pasta chamada malware_python e selecione-a no VS Code.
+Dentro dela, crie uma subpasta chamada test_files.
+malware_python/
+├── test_files/
+│   ├── senha.txt
+│   └── dados_confidencias.txt
+└── ransomware.py
+
+2. Criar os arquivos de teste
+Arquivo 1 — senha.txt:
+
+Dio_magico@hackers!@#
+
+Arquivo 2 — dados_confidencias.txt:
+
+1 kshsuhauhauhsuh
+2 hsushuheuhuhudjjdhjeh
+3 ushsuhsuhsuhckdhuhdudhduh
+
+Esses arquivos representam os dados da vítima. Use apenas informações fictícias — nada que seja realmente sensível.
+
+3. Escrever o script do ransomware
+Com os arquivos de teste prontos, o próximo passo é escrever o script que vai simular o ransomware.
+
+Lógica do script:
+
+Localizar os arquivos da vítima — percorrer a pasta test_files/ e coletar todos os arquivos, exceto a chave criptográfica e o próprio script.
+Gerar uma chave criptográfica (Fernet — AES-128 + HMAC).
+Criptografar o conteúdo de cada arquivo e salvar com extensão .locked.
+Remover o arquivo original.
+Criar a mensagem de resgate (LEIA-ME.txt).
+Vamos implementar o código completo e depois passar função por função para entender o que está sendo feito.
+
+4. Início do código (ransomware.py)
+from cryptography.fernet import Fernet
+import os
+
+Fernet — classe de criptografia simétrica autenticada (AES-128-CBC + HMAC-SHA256) da biblioteca cryptography.
+os — módulo para interagir com o sistema de arquivos (listar pastas, renomear, apagar).
+Revisão do que fizemos até aqui
+Criamos 2 arquivos que representam os dados da vítima: um de senhas e outro de dados confidenciais.
+Criamos a pasta malware_python com a estrutura de pastas.
+Iniciamos o script ransomware.py importando as bibliotecas necessárias.
+Próximo passo (próxima aula): implementar a função de geração da chave e o loop de criptografia dos arquivos.
+
+
+
+
+

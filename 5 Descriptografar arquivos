@@ -1,0 +1,22 @@
+- Nesse passo iremos de descriptografar os arquivos usando a chave correta.
+- que é o que atacante oferecia depois do pagamento do resgate, na prática muitos pagam e se quer vão receber a chaves do regaste.
+
+- crie um nove arquivo dentro da pasta test_files chamado descriptografar.py
+- O papel desse script vai ser o oposto do ransomware.
+- Esse script vai pegar arquivos criptografados, aplicar a chave e reverter os dados ao formato original.
+- Se a chave estiver correta, os arquivos voltam ao normal
+- Se a chave não for a correta os arquivos vão continuar inacessiveis.
+
+sugestão de melhoria de código
+
+
+Correção no ransomware.py
+Para que rodar o script mais de uma vez não perca a chave, modifique gerar_chave():
+
+def gerar_chave():
+    if not os.path.exists("chave.key"):
+        chave = Fernet.generate_key()
+        with open("chave.key", "wb") as chave_file:
+            chave_file.write(chave)   
+
+Agora a chave só é criada se não existir — rodar o ransomware novamente reutiliza a mesma chave.
