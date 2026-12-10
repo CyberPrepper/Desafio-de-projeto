@@ -427,7 +427,7 @@ Projeto de ransomware concluido.
 Agovamos vamos para o projeto keylogger.
 
 
-    - Keylogger é um tipo de malware que tem como objetivo regristrar tudo que é digitado no teclado da vítima.
+    - Keylogger é um tipo de malware que tem como objetivo registrar tudo que é digitado no teclado da vítima.
 - Cada letra que é pressionada , seja uma letra, um número, um espaço, uma tecla especial etc.
 
 - Após infecção por este tipo de malware, tudo que vocẽ digital é gravado em um arquivo.
